@@ -1,0 +1,136 @@
+---
+import type { Lang } from '../i18n/ui';
+import { t } from '../i18n/utils';
+import { heroImage } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const tags = ['hero.tag1', 'hero.tag2', 'hero.tag3', 'hero.tag4'] as const;
+---
+
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-ink-950">
+  <!-- Background photography -->
+  <div class="absolute inset-0">
+    <img
+      src={heroImage}
+      alt=""
+      data-parallax-hero
+      class="w-full h-full object-cover scale-125 opacity-65"
+      style="filter: contrast(1.05) saturate(0.7) brightness(0.85); will-change: transform;"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 bg-frame-gradient"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950/80 via-ink-950/30 to-transparent"></div>
+  </div>
+
+  <!-- Production metadata corners -->
+  <div class="absolute top-24 left-6 md:left-10 z-10 pointer-events-none">
+    <div class="font-mono text-[10px] text-bone-50/55 tracking-widerplus space-y-1">
+      <div class="flex items-center gap-2">
+        <span class="block w-1.5 h-1.5 bg-flame-500 rounded-full animate-pulse"></span>
+        <span>REC · {t(lang, 'hero.metaShoot')}</span>
+      </div>
+      <div>{t(lang, 'hero.metaLocation')}</div>
+      <div>{t(lang, 'hero.metaLens')}</div>
+      <div class="pt-2 text-bone-50/40">TC <span data-timecode>00:00:00:00</span></div>
+    </div>
+  </div>
+
+  <div class="absolute top-24 right-6 md:right-10 z-10 pointer-events-none hidden md:block">
+    <div class="font-mono text-[10px] text-bone-50/55 tracking-widerplus text-right space-y-1">
+      <div>SCENE 01 / TAKE 21</div>
+      <div>FRAME 24fps</div>
+      <div>50.0875°N · 14.4378°E</div>
+      <div class="pt-2 text-bone-50/40">ROLL FH · 24 / 500</div>
+    </div>
+  </div>
+
+  <!-- Frame corners -->
+  <div class="hidden md:block absolute top-24 left-10 w-8 h-8 border-l border-t border-bone-50/30 pointer-events-none"></div>
+  <div class="hidden md:block absolute top-24 right-10 w-8 h-8 border-r border-t border-bone-50/30 pointer-events-none"></div>
+  <div class="hidden md:block absolute bottom-10 left-10 w-8 h-8 border-l border-b border-bone-50/30 pointer-events-none"></div>
+  <div class="hidden md:block absolute bottom-10 right-10 w-8 h-8 border-r border-b border-bone-50/30 pointer-events-none"></div>
+
+  <!-- Content -->
+  <div class="relative z-20 w-full max-w-[1440px] mx-auto px-6 md:px-10 pb-16 md:pb-24 pt-32">
+    <div class="max-w-4xl">
+      <p
+        class="font-mono text-[11px] text-ember-400 tracking-widerplus uppercase mb-6 md:mb-10"
+        data-reveal
+      >
+        {t(lang, 'hero.eyebrow')}
+      </p>
+
+      <h1
+        class="kinetic-title font-display text-[clamp(2.75rem,9vw,8.5rem)] mb-8 md:mb-12"
+      >
+        <span class="block" data-reveal-clip>{t(lang, 'hero.titleLine1')}</span>
+        <span class="block" data-reveal-clip data-reveal-delay="1">
+          <span class="text-bone-50">{t(lang, 'hero.titleLine2')}</span>
+        </span>
+        <span class="block italic font-light text-ember-400" data-reveal-clip data-reveal-delay="2">
+          {t(lang, 'hero.titleLine3')}
+        </span>
+      </h1>
+
+      <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-end">
+        <p
+          class="md:col-span-7 text-bone-50/80 text-[15px] md:text-base leading-relaxed max-w-xl"
+          data-reveal
+          data-reveal-delay="3"
+        >
+          {t(lang, 'hero.lead')}
+        </p>
+
+        <div
+          class="md:col-span-5 flex flex-wrap gap-3"
+          data-reveal
+          data-reveal-delay="4"
+        >
+          <a
+            href="#contact"
+            class="magnetic inline-flex items-center gap-2 px-5 py-3.5 bg-bone-50 text-ink-950 hover:bg-ember-400 transition-colors text-[11px] tracking-widerplus uppercase font-medium"
+          >
+            {t(lang, 'hero.ctaContact')}
+            <span aria-hidden>→</span>
+          </a>
+          <a
+            href="#projects"
+            class="magnetic inline-flex items-center gap-2 px-5 py-3.5 border border-bone-50/30 hover:border-bone-50 hover:bg-bone-50/[0.04] transition-colors text-[11px] tracking-widerplus uppercase"
+          >
+            {t(lang, 'hero.ctaProjects')}
+          </a>
+          <a
+            href="#offer"
+            class="magnetic inline-flex items-center gap-2 px-5 py-3.5 border border-bone-50/15 text-bone-50/75 hover:border-bone-50/40 hover:text-bone-50 transition-colors text-[11px] tracking-widerplus uppercase"
+          >
+            {t(lang, 'hero.ctaOffer')}
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="mt-14 md:mt-20 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[10px] tracking-widerplus uppercase text-bone-50/55"
+        data-reveal
+        data-reveal-delay="5"
+      >
+        {tags.map((k, i) => (
+          <span class="flex items-center gap-3">
+            {i > 0 && <span class="w-4 h-px bg-bone-50/25"></span>}
+            <span>{t(lang, k)}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-6 right-6 md:right-10 z-20 flex flex-col items-center gap-3 text-bone-50/60">
+    <span class="font-mono text-[10px] tracking-widerplus uppercase rotate-90 origin-center">
+      {t(lang, 'hero.scroll')}
+    </span>
+    <span class="block w-px h-12 bg-gradient-to-b from-bone-50/40 to-transparent"></span>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+---
+import type { Lang } from '../i18n/ui';
+import { t } from '../i18n/utils';
+import { aboutImage } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<section id="about" class="relative bg-ink-950 py-24 md:py-40 overflow-hidden">
+  <div class="absolute inset-0 bg-radial-fade opacity-60 pointer-events-none"></div>
+
+  <div class="relative max-w-[1440px] mx-auto px-6 md:px-10">
+    <div class="grid md:grid-cols-12 gap-12 md:gap-16">
+      <div class="md:col-span-5 md:sticky md:top-32 self-start">
+        <p
+          class="font-mono text-[11px] tracking-widerplus uppercase text-ember-400 mb-6"
+          data-reveal
+        >
+          / {t(lang, 'about.eyebrow')}
+        </p>
+        <h2
+          class="font-display text-[clamp(2rem,4vw,3.75rem)] font-light leading-[1.02] tracking-ultratight mb-8"
+          data-reveal
+          data-reveal-delay="1"
+        >
+          {t(lang, 'about.title')}
+        </h2>
+        <div class="zoom-frame relative aspect-[4/5] mt-12 hidden md:block" data-reveal data-reveal-delay="2">
+          <img
+            src={aboutImage}
+            alt=""
+            class="w-full h-full object-cover"
+            style="filter: grayscale(0.2) contrast(1.05) brightness(0.9);"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 ring-1 ring-bone-50/10"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between font-mono text-[10px] tracking-widerplus uppercase text-bone-50/70">
+            <span>FH · STILL 04</span>
+            <span>{t(lang, 'hero.metaLocation')}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 md:col-start-7 space-y-10">
+        <p
+          class="text-bone-50/80 text-lg md:text-xl leading-relaxed font-light"
+          data-reveal
+        >
+          {t(lang, 'about.body1')}
+        </p>
+        <p
+          class="text-bone-50/65 text-base md:text-lg leading-relaxed"
+          data-reveal
+          data-reveal-delay="1"
+        >
+          {t(lang, 'about.body2')}
+        </p>
+
+        <blockquote
+          class="border-l-2 border-ember-500 pl-6 md:pl-8 py-2"
+          data-reveal
+          data-reveal-delay="2"
+        >
+          <p class="font-display text-xl md:text-2xl font-light italic leading-snug text-bone-50">
+            {t(lang, 'about.pull')}
+          </p>
+          <footer class="mt-4 font-mono text-[11px] tracking-widerplus uppercase text-bone-50/50">
+            — {t(lang, 'about.byline')}
+          </footer>
+        </blockquote>
+
+        <div class="zoom-frame md:hidden aspect-[4/5] mt-8" data-reveal>
+          <img src={aboutImage} alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

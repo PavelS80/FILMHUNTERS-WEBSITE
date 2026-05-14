@@ -1,0 +1,121 @@
+---
+import type { Lang } from '../i18n/ui';
+import { t } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const platforms = [
+  'Netflix',
+  'Amazon Prime Video',
+  'Sky',
+  'ABC',
+  'Focus Features',
+  'Paramount',
+  'Universal',
+  'Lionsgate',
+  'Bontonfilm',
+  'Bioscop',
+  'CinemArt',
+  'Prima',
+  'ČT',
+  'Voyo',
+  'Stillking Films',
+  'Punk Film',
+];
+
+const services = [
+  'Location scouting',
+  'Permits',
+  'Contracts',
+  'Authority liaison',
+  'Base camp',
+  'Production logistics',
+  'Set protection',
+  'Clean-up',
+  'Restoration',
+  'Archive',
+  'Scout boards',
+  'Recces',
+];
+
+const titles = [
+  'Nosferatu',
+  'Mission: Impossible',
+  'Hunters',
+  'Jack Ryan',
+  'Los Farad',
+  'Fubar',
+  'Child 44',
+  'The Illusionist',
+  'Franz',
+  'The Rookie',
+  'Zrádci',
+  'Vyšehrad: Fylm',
+  'Bratři',
+  'Toman',
+  'Spolu',
+  'Poslední závod',
+  'Čertí brko',
+  'Sedmero krkavců',
+  'Želary',
+  'Interlude in Prague',
+  'Jab Harry Met Sejal',
+  'Rockstar',
+];
+
+const tiled = (arr: string[]) => [...arr, ...arr];
+---
+
+<section class="bg-ink-950 border-y border-bone-50/[0.06] py-14 md:py-16 overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 mb-6 flex items-center justify-between">
+    <p class="font-mono text-[10px] tracking-widerplus uppercase text-bone-50/40">
+      ↳ Networks · studios · partners
+    </p>
+    <p class="font-mono text-[10px] tracking-widerplus uppercase text-bone-50/35">
+      FH · CH 01
+    </p>
+  </div>
+
+  <!-- Row 1: titles (large, forward) -->
+  <div class="overflow-hidden border-t border-bone-50/[0.05]">
+    <div class="marquee-track flex items-center whitespace-nowrap py-6 md:py-8" style="animation-duration: 80s;">
+      {tiled(titles).map((t) => (
+        <span class="flex items-center font-display tracking-ultratight font-light text-[clamp(2rem,5vw,4.5rem)]">
+          <span class="text-bone-50/90">{t}</span>
+          <span class="mx-8 md:mx-14 text-ember-400 opacity-70 font-mono text-[0.32em] tracking-widerplus">✸</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Row 2: services (medium, reverse) -->
+  <div class="overflow-hidden border-t border-bone-50/[0.05] bg-bone-50 text-ink-950">
+    <div class="marquee-track flex items-center whitespace-nowrap py-4 md:py-5" style="animation-duration: 50s; animation-direction: reverse;">
+      {tiled(services).map((t) => (
+        <span class="flex items-center font-mono text-[11px] md:text-xs uppercase tracking-widerplus">
+          <span>{t}</span>
+          <span class="mx-6 md:mx-8 opacity-70">▣</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Row 3: platforms (small, forward) -->
+  <div class="overflow-hidden border-t border-b border-bone-50/[0.05]">
+    <div class="marquee-track flex items-center whitespace-nowrap py-5" style="animation-duration: 35s;">
+      {tiled(platforms).map((p) => (
+        <span class="flex items-center font-display tracking-widerplus uppercase text-[15px] md:text-[17px]">
+          <span class="text-bone-50/70">{p}</span>
+          <span class="mx-6 md:mx-8 text-ember-400/70 font-mono text-[10px]">/</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 text-bone-50/45 font-mono text-[10px] tracking-widerplus uppercase">
+    <div>21+ years · since 2005</div>
+    <div class="md:text-center">500+ productions delivered</div>
+    <div class="md:text-right">Czech Republic · Slovakia · EU</div>
+  </div>
+</section>

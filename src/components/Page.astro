@@ -1,0 +1,46 @@
+---
+import type { Lang } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from './Navigation.astro';
+import Hero from './Hero.astro';
+import Stats from './Stats.astro';
+import Services from './Services.astro';
+import Projects from './Projects.astro';
+import LocationOwners from './LocationOwners.astro';
+import HowItWorks from './HowItWorks.astro';
+import Benefits from './Benefits.astro';
+import Team from './Team.astro';
+import Contact from './Contact.astro';
+import OfferForm from './OfferForm.astro';
+import Footer from './Footer.astro';
+import Sprocket from './Sprocket.astro';
+import Platforms from './Platforms.astro';
+
+interface Props {
+  lang: Lang;
+  pathname?: string;
+}
+
+const { lang, pathname = '/' } = Astro.props;
+---
+
+<BaseLayout lang={lang} pathname={pathname}>
+  <Navigation lang={lang} pathname={pathname} />
+  <main>
+    <Hero lang={lang} />
+    <Sprocket label="Scene 01 / Studio" />
+    <Stats lang={lang} />
+    <Platforms lang={lang} />
+    <Services lang={lang} />
+    <Sprocket label="Scene 02 / Selected work" />
+    <Projects lang={lang} />
+    <LocationOwners lang={lang} />
+    <HowItWorks lang={lang} />
+    <Benefits lang={lang} />
+    <Sprocket label="Scene 03 / Crew" />
+    <Team lang={lang} />
+    <Contact lang={lang} />
+    <OfferForm lang={lang} />
+  </main>
+  <Footer lang={lang} pathname={pathname} />
+</BaseLayout>

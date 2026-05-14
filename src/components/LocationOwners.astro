@@ -1,0 +1,65 @@
+---
+import type { Lang } from '../i18n/ui';
+import { t } from '../i18n/utils';
+import { ownersImage } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const items = [
+  { titleKey: 'owners.commercialTitle', bodyKey: 'owners.commercialBody', num: '01' },
+  { titleKey: 'owners.filmTitle', bodyKey: 'owners.filmBody', num: '02' },
+  { titleKey: 'owners.eventTitle', bodyKey: 'owners.eventBody', num: '03' },
+] as const;
+---
+
+<section id="owners" class="relative bg-ink-900 border-y border-bone-50/[0.06] py-24 md:py-40 overflow-hidden">
+  <div class="absolute right-0 top-0 w-1/2 h-full opacity-30 hidden lg:block pointer-events-none">
+    <img src={ownersImage} alt="" class="w-full h-full object-cover" loading="lazy" style="filter: grayscale(0.4) brightness(0.7);" />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-900 via-ink-900/60 to-transparent"></div>
+  </div>
+
+  <div class="relative max-w-[1440px] mx-auto px-6 md:px-10">
+    <p class="font-mono text-[11px] tracking-widerplus uppercase text-ember-400 mb-6" data-reveal>
+      {t(lang, 'owners.eyebrow')}
+    </p>
+
+    <div class="grid md:grid-cols-12 gap-10 mb-16">
+      <h2
+        class="md:col-span-8 font-display text-[clamp(2rem,4.5vw,4.5rem)] font-light leading-[1.0] tracking-ultratight"
+        data-reveal
+      >
+        {t(lang, 'owners.title')}
+      </h2>
+    </div>
+
+    <p
+      class="max-w-2xl text-bone-50/75 text-lg md:text-xl leading-relaxed mb-16 md:mb-20 font-light"
+      data-reveal
+      data-reveal-delay="1"
+    >
+      {t(lang, 'owners.lead')}
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+      {items.map((it, i) => (
+        <article
+          class="bg-ink-950/60 backdrop-blur border border-bone-50/10 p-7 md:p-8 hover:border-ember-500/40 transition-colors group"
+          data-reveal
+          data-reveal-delay={String(i + 1)}
+        >
+          <div class="flex items-baseline justify-between mb-6">
+            <span class="font-mono text-[10px] tracking-widerplus text-bone-50/35">{it.num}</span>
+            <span class="w-10 h-px bg-bone-50/15 group-hover:bg-ember-500 transition-colors"></span>
+          </div>
+          <h3 class="font-display text-xl md:text-2xl font-medium tracking-tight mb-3">
+            {t(lang, it.titleKey as any)}
+          </h3>
+          <p class="text-bone-50/65 text-sm md:text-base leading-relaxed">
+            {t(lang, it.bodyKey as any)}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

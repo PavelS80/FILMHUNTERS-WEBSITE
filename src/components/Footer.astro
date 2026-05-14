@@ -1,0 +1,123 @@
+---
+import type { Lang } from '../i18n/ui';
+import { t, LANGUAGES, localizedPath } from '../i18n/utils';
+import { company } from '../data/team';
+
+interface Props {
+  lang: Lang;
+  pathname?: string;
+}
+
+const { lang, pathname = '/' } = Astro.props;
+
+const services = [
+  'services.s1Title',
+  'services.s2Title',
+  'services.s3Title',
+  'services.s4Title',
+  'services.s5Title',
+  'services.s6Title',
+  'services.s7Title',
+  'services.s8Title',
+] as const;
+
+const sections = [
+  { key: 'nav.about', href: '#about' },
+  { key: 'nav.projects', href: '#projects' },
+  { key: 'nav.team', href: '#team' },
+  { key: 'nav.contact', href: '#contact' },
+  { key: 'nav.offerCta', href: '#offer' },
+] as const;
+---
+
+<footer class="bg-ink-900 border-t border-bone-50/[0.06] relative">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-20">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
+      <div class="md:col-span-5 space-y-6">
+        <div class="flex items-center gap-3">
+          <img
+            src="/images/logo.png"
+            alt="Film Hunters"
+            class="h-10 md:h-12 w-auto opacity-95"
+            loading="lazy"
+          />
+          <span class="font-display text-xs tracking-widerplus uppercase font-medium text-bone-50/60 ml-1">s.r.o.</span>
+        </div>
+        <p class="max-w-md text-bone-50/65 leading-relaxed text-[15px]">
+          {t(lang, 'footer.tagline')}
+        </p>
+        <div class="font-mono text-xs text-bone-50/45 tracking-wide space-y-0.5">
+          <div>{company.address}</div>
+          <div>{company.city}</div>
+          <div>{company.country}</div>
+          <div class="pt-2">{t(lang, 'footer.idLabel')} {company.id} · {t(lang, 'footer.vatLabel')} {company.vat}</div>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-[11px] tracking-widerplus uppercase text-bone-50/40 mb-4">
+          {t(lang, 'footer.servicesTitle')}
+        </h4>
+        <ul class="space-y-2 text-sm text-bone-50/75">
+          {services.map((s) => (
+            <li><a href="#services" class="hover:text-bone-50 transition-colors">{t(lang, s)}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <h4 class="font-mono text-[11px] tracking-widerplus uppercase text-bone-50/40 mb-4">
+          {t(lang, 'footer.companyTitle')}
+        </h4>
+        <ul class="space-y-2 text-sm text-bone-50/75">
+          {sections.map((s) => (
+            <li><a href={s.href} class="hover:text-bone-50 transition-colors">{t(lang, s.key)}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <h4 class="font-mono text-[11px] tracking-widerplus uppercase text-bone-50/40 mb-4">
+          {t(lang, 'footer.legalTitle')}
+        </h4>
+        <ul class="space-y-2 text-sm text-bone-50/75">
+          <li><a href="#" class="hover:text-bone-50 transition-colors">{t(lang, 'footer.legalPrivacy')}</a></li>
+          <li><a href="#" class="hover:text-bone-50 transition-colors">{t(lang, 'footer.legalTerms')}</a></li>
+          <li><a href="#" class="hover:text-bone-50 transition-colors">{t(lang, 'footer.legalImprint')}</a></li>
+        </ul>
+        <h4 class="font-mono text-[11px] tracking-widerplus uppercase text-bone-50/40 mt-8 mb-4">
+          {t(lang, 'footer.langLabel')}
+        </h4>
+        <ul class="flex flex-wrap gap-x-3 gap-y-1 text-[12px] font-mono">
+          {LANGUAGES.map((l) => (
+            <li>
+              <a
+                href={localizedPath(l.code, pathname)}
+                class:list={[
+                  'hover:text-ember-400 transition-colors',
+                  l.code === lang ? 'text-ember-400' : 'text-bone-50/65',
+                ]}
+              >
+                {l.short}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-bone-50/[0.06] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <p class="text-xs text-bone-50/45 tracking-wide">
+        {t(lang, 'footer.copy')}
+      </p>
+      <p class="font-mono text-[10px] text-bone-50/35 tracking-widerplus uppercase">
+        Prague · Bohemia · Moravia · since MMV
+      </p>
+    </div>
+    <p class="mt-6 font-mono text-[9px] text-bone-50/25 tracking-wide leading-relaxed">
+      Production stills sourced from public databases (TMDB, YouTube official). All
+      film and series titles, posters and trademarks are property of their respective
+      rights holders. Used here as portfolio reference — not endorsement.
+    </p>
+  </div>
+</footer>

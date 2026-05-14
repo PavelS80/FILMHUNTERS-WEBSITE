@@ -1,0 +1,90 @@
+---
+import { projects } from '../data/projects';
+
+interface Props {
+  label?: string;
+  edge?: string;
+  framesFrom?: string[]; // project ids; falls back to first N
+  reverse?: boolean;
+  speed?: number; // seconds per loop
+}
+
+const {
+  label,
+  edge = 'KODAK · EASTMAN COLOR · 24',
+  framesFrom,
+  reverse = false,
+  speed = 90,
+} = Astro.props;
+
+const pool = framesFrom
+  ? projects.filter((p) => framesFrom.includes(p.id))
+  : projects.slice(0, 14);
+
+// Tile twice for seamless marquee loop
+const frames = [...pool, ...pool, ...pool];
+
+const perforations = Array.from({ length: 36 }, (_, i) => i);
+---
+
+<section class="relative bg-ink-900 border-y border-bone-50/[0.05] overflow-hidden" aria-hidden="true">
+  <!-- Edge code, top -->
+  <div class="flex items-center justify-between px-6 md:px-10 py-2 font-mono text-[9px] tracking-widerplus uppercase text-bone-50/35 border-b border-bone-50/[0.05]">
+    <span class="flex items-center gap-3">
+      <span class="block w-1.5 h-1.5 rounded-full bg-flame-500/85 animate-pulse"></span>
+      {label ? `REEL · ${label}` : `FH · ${edge}`}
+    </span>
+    <span class="hidden md:inline">{edge}</span>
+    <span>FH · {new Date().toISOString().slice(0, 10).replace(/-/g, '.')}</span>
+  </div>
+
+  <!-- The strip itself -->
+  <div class="relative bg-ink-950 py-4">
+    <!-- top sprocket holes -->
+    <div class="flex items-center gap-3 md:gap-4 px-3 md:px-5 mb-3">
+      {perforations.map(() => (
+        <span class="block w-5 h-3 md:w-6 md:h-4 bg-ink-900 rounded-[3px] shrink-0 ring-1 ring-bone-50/[0.05]"></span>
+      ))}
+    </div>
+
+    <!-- frames row -->
+    <div class="overflow-hidden border-y border-bone-50/[0.06]">
+      <div
+        class="marquee-track flex items-center"
+        style={`animation-duration: ${speed}s; ${reverse ? 'animation-direction: reverse;' : ''}`}
+      >
+        {frames.map((p, i) => (
+          <div class="relative shrink-0 w-[180px] md:w-[240px] aspect-[3/2] mx-1 bg-ink-900 ring-1 ring-bone-50/[0.05] overflow-hidden">
+            <img
+              src={p.image}
+              alt=""
+              class="w-full h-full object-cover opacity-90"
+              loading="lazy"
+              style={`filter: contrast(1.05) saturate(0.85); object-position: ${p.imageFocus ?? '50% 25%'};`}
+            />
+            <span class="absolute top-1 left-1 font-mono text-[8px] text-bone-50/85 bg-ink-950/65 backdrop-blur px-1 py-px tracking-widerplus uppercase">
+              {p.id.slice(0, 8).toUpperCase()}
+            </span>
+            <span class="absolute bottom-1 right-1 font-mono text-[8px] text-bone-50/85 bg-ink-950/65 backdrop-blur px-1 py-px tracking-widerplus">
+              FR {String(((i % pool.length) + 1) * 24).padStart(4, '0')}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- bottom sprocket holes -->
+    <div class="flex items-center gap-3 md:gap-4 px-3 md:px-5 mt-3">
+      {perforations.map(() => (
+        <span class="block w-5 h-3 md:w-6 md:h-4 bg-ink-900 rounded-[3px] shrink-0 ring-1 ring-bone-50/[0.05]"></span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Edge code, bottom -->
+  <div class="flex items-center justify-between px-6 md:px-10 py-2 font-mono text-[9px] tracking-widerplus uppercase text-bone-50/35 border-t border-bone-50/[0.05]">
+    <span>{edge}</span>
+    <span class="hidden md:inline">FILM HUNTERS · 35MM · MMXXVI</span>
+    <span>▣ ▣ ▣</span>
+  </div>
+</section>
