@@ -15,8 +15,8 @@ const filters = [
   { id: 'intl', label: 'projects.filterIntl' },
 ] as const;
 
-function projectTags(p: typeof projects[number]) {
-  const tags = [p.kind];
+function projectTags(p: typeof projects[number]): string {
+  const tags: string[] = [p.kind];
   if (p.international) tags.push('intl');
   return tags.join(' ');
 }

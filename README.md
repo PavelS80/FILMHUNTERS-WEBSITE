@@ -73,15 +73,32 @@ Edit `src/data/projects.ts`. Each project has: `id`, `title`, `year`, `kind`, op
 ### Connect the form
 `OfferForm.astro` currently shows a success message client-side. To wire it to a backend, replace the `submit` handler in `src/layouts/BaseLayout.astro` (the `[data-offer-form]` block) with a `fetch()` to your endpoint (Formspree, Netlify Forms, a custom API).
 
-## Deploy
+## Deploy to Vercel
 
-The `dist/` folder is a self-contained static site. Deploy options:
+1. Go to **https://vercel.com/new**.
+2. Click **Import Git Repository** → select **PavelS80/FILMHUNTERS-WEBSITE**. If your GitHub account is not connected, allow Vercel access first.
+3. Vercel auto-detects Astro. Settings are already in `vercel.json` (framework, build command, output dir, security headers, cache rules). Just click **Deploy**.
+4. After ~90 seconds you get `filmhunters-website.vercel.app`. Add your custom domain `filmhunters.cz` from **Project → Settings → Domains**.
+
+Subsequent `git push` to `main` triggers automatic redeploy.
+
+### Alternative hosts
+
+The `dist/` folder is a self-contained static site:
 
 - **Netlify**: drag the folder into the Netlify dashboard, or `netlify deploy --dir=dist --prod`.
-- **Vercel**: `vercel --prod` (Vercel detects Astro automatically).
 - **GitHub Pages / S3 / Nginx**: upload the contents of `dist/` to your web root.
 
-Set the `site` field in `astro.config.mjs` to your final domain so `sitemap-index.xml` resolves correctly.
+After switching the production domain, update `site:` in `astro.config.mjs` so `sitemap-index.xml` resolves correctly.
+
+## Production checks
+
+- `npm run build` — clean, ~750 KB, 8 static HTML pages (CS root + 6 locales + 404).
+- `npx astro check` — 0 errors, 0 warnings, 0 hints.
+- Image audit — 32 projects, all images on disk.
+- Security headers wired in `vercel.json`: HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.
+- Long-cache (`max-age=31536000, immutable`) on `/images/` and `/_astro/` paths.
+- Custom 404 page.
 
 ## Translation notes
 

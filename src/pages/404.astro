@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout lang="cs" pathname="/404">
+  <main class="min-h-[100svh] flex items-center justify-center bg-ink-950 text-bone-50 relative overflow-hidden">
+    <div class="absolute inset-0 bg-radial-fade opacity-50 pointer-events-none"></div>
+    <div class="relative max-w-2xl mx-auto px-6 text-center">
+      <p class="font-mono text-[11px] tracking-widerplus uppercase text-ember-400 mb-6">
+        REEL · MISSING FRAME
+      </p>
+      <h1 class="font-display text-[clamp(5rem,18vw,12rem)] font-light leading-none tracking-ultratight mb-6">
+        404
+      </h1>
+      <p class="font-display text-2xl md:text-3xl font-light leading-tight mb-10 text-bone-50/85">
+        Tahle scéna nebyla nikdy natočena.
+      </p>
+      <p class="text-bone-50/65 text-base md:text-lg leading-relaxed mb-12 max-w-md mx-auto">
+        Stránka, kterou hledáte, není v archivu. Zkusíte to jinde?
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-5 py-3.5 bg-bone-50 text-ink-950 hover:bg-ember-400 transition-colors text-[11px] tracking-widerplus uppercase font-medium"
+        >
+          Zpět na úvod →
+        </a>
+        <a
+          href="/#projects"
+          class="inline-flex items-center gap-2 px-5 py-3.5 border border-bone-50/30 hover:border-bone-50 transition-colors text-[11px] tracking-widerplus uppercase"
+        >
+          Projekty
+        </a>
+      </div>
+      <p class="mt-12 font-mono text-[10px] tracking-widerplus uppercase text-bone-50/35">
+        FH · ROLL 404 · NO SIGNAL
+      </p>
+    </div>
+  </main>
+</BaseLayout>
