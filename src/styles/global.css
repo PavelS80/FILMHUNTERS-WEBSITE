@@ -4,10 +4,10 @@
 
 :root {
   color-scheme: dark;
-  --ink: #070707;
-  --bone: #f6f5f0;
-  --ember: #c08b3d;
-  --flame: #c4452d;
+  --ink: #0b0a08;
+  --bone: #f1ebd9;
+  --ember: #a78845;
+  --flame: #6b2e1f;
 }
 
 * {
@@ -24,9 +24,22 @@ html {
 body {
   background: var(--ink);
   color: var(--bone);
-  font-family: 'Inter Tight', 'Inter', 'Noto Sans KR', system-ui, sans-serif;
-  font-feature-settings: 'ss01', 'ss02', 'cv11';
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans KR', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'ss01', 'ss02', 'cv05', 'cv11';
   overflow-x: hidden;
+}
+
+/* Editorial display — variable serif with optical sizing */
+h1, h2, .font-display {
+  font-family: 'Fraunces', 'IBM Plex Serif', Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: 'opsz' 96, 'SOFT' 50;
+  letter-spacing: -0.02em;
+}
+
+/* Mono uses Plex Mono everywhere */
+.font-mono, code, kbd, samp {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 ::selection {
@@ -186,15 +199,24 @@ textarea.input-line {
   padding-top: 1rem;
 }
 
-/* Hero kinetic title */
+/* Hero kinetic title — editorial serif */
 .kinetic-title {
-  line-height: 0.88;
-  letter-spacing: -0.048em;
-  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  font-family: 'Fraunces', 'IBM Plex Serif', Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: 'opsz' 144, 'SOFT' 30;
+}
+
+.kinetic-title em,
+.kinetic-title i {
+  font-style: italic;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100;
 }
 
 @media (max-width: 768px) {
-  .kinetic-title { letter-spacing: -0.04em; }
+  .kinetic-title { letter-spacing: -0.02em; }
 }
 
 /* Project card */
